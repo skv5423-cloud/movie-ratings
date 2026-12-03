@@ -17,3 +17,13 @@ mean_rating <- movies_clean %>%
   summarise(avg_rating = mean(IMDB_rating))
 
 mean_rating
+
+marvel_ratings <- movies_clean%>%
+  filter(Comic == 'MCU') 
+
+ggplot(marvel_ratings, aes(x = IMDB_rating)) +
+  geom_histogram(binwidth = 0.5) +
+  labs(
+    title = "Distribution of Marvel Movie Ratings",
+    x = "IMDB rating"
+    )
