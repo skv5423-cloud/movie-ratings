@@ -17,3 +17,9 @@ mean_rating <- movies_clean %>%
   summarise(avg_rating = mean(IMDB_rating))
 
 mean_rating
+
+# DC movie distribution
+dc_ratings <- movies_clean %>% filter(Comic == "DC")
+ggplot(dc_ratings, aes(x = IMDB_rating)) +
+  geom_histogram(binwidth = 0.5)+
+  xlab("IMDB rating")
