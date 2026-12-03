@@ -1,4 +1,4 @@
-library(tidy)
+library(tidyverse)
 movies <- read.csv("Data/raw/MCU_vs_DC_Movies.csv")
 
 #clean movie data set by dropping unneccesary columns
@@ -12,4 +12,3 @@ mean_rating <- movies_clean %>%
   summarise(avg_rating = mean(IMDB_rating))
 
 mean_rating
-
