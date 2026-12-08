@@ -19,7 +19,7 @@ mean_rating <- movies_clean %>%
 mean_rating
 
 # Marvel movie distribution
-marvel_ratings <- movies_clean%>%
+marvel_ratings <- movies_clean %>%
   filter(Comic == 'MCU') 
 
 ggplot(marvel_ratings, aes(x = IMDB_rating)) +
@@ -30,7 +30,11 @@ ggplot(marvel_ratings, aes(x = IMDB_rating)) +
     )
 
 # DC movie distribution
-dc_ratings <- movies_clean %>% filter(Comic == "DC")
+dc_ratings <- movies_clean %>%
+  filter(Comic == "DC")
+
 ggplot(dc_ratings, aes(x = IMDB_rating)) +
   geom_histogram(binwidth = 0.5)+
   xlab("IMDB rating")
+
+
