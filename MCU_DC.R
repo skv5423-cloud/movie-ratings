@@ -30,7 +30,8 @@ ggplot(marvel_ratings, aes(x = IMDB_rating)) +
     )
 
 # DC movie distribution
-dc_ratings <- movies_clean %>% filter(Comic == "DC")
+dc_ratings <- movies_clean %>% 
+  filter(Comic == "DC")
 
 ggplot(dc_ratings, aes(x = IMDB_rating)) +
   geom_histogram(binwidth = 0.5)+
@@ -38,6 +39,10 @@ ggplot(dc_ratings, aes(x = IMDB_rating)) +
     title = "Distribution of DC Movie Ratings",
     x = "IMDB rating"
   )
+<<<<<<< HEAD
+
+=======
+>>>>>>> 4a38ea60303393204dee10387d24c73f1c694151
 
 # Summary Statistics Table
 movies_clean %>%
@@ -54,6 +59,33 @@ movies_clean %>%
 ggplot(movies_clean, aes(x=Comic, y=IMDB_rating, fill=Comic))+
   geom_boxplot() +
   labs(
+<<<<<<< HEAD
+    title = "Distribution of Movie Ratings",
+    x = "Comic",
+    y = "Movie Rating"
+  )
+
+
+#t test for the mean 
+test <- t.test (marvel_ratings$IMDB_rating,
+        dc_ratings$IMDB_rating,
+        alternative = "greater")
+test
+
+#bar chart to represent marel movies having a higher on average rating than dc
+average_ratings <- movies_clean %>%
+  group_by(Comic) %>%
+  summarise(avg_rating = mean(IMDB_rating))
+average_ratings
+
+ggplot(average_ratings, aes(x = Comic, y = avg_rating, fill = Comic)) +
+  geom_col(width = 0.5) +
+  labs(
+    title = "Average Movie Ratings By Comic",
+    x = "Comic",
+    y = "Mean Rating"
+=======
     title = "Side by Side Box Plots of Marvel and DC Movies",
     y = "IMDB rating"
+>>>>>>> 4a38ea60303393204dee10387d24c73f1c694151
   )
