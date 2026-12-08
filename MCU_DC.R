@@ -33,8 +33,15 @@ ggplot(marvel_ratings, aes(x = IMDB_rating)) +
 dc_ratings <- movies_clean %>% filter(Comic == "DC")
 ggplot(dc_ratings, aes(x = IMDB_rating)) +
   geom_histogram(binwidth = 0.5)+
-  xlab("IMDB rating")
+  labs(
+    title = "Distribution of DC Movie Ratings",
+    x = "IMDB rating"
+  )
 
 # Movie Boxplots
 ggplot(movies_clean, aes(x=Comic, y=IMDB_rating, fill=Comic))+
-  geom_boxplot()
+  geom_boxplot() +
+  labs(
+    title = "Side by Side Box Plots of Marvel and DC Movies",
+    y = "IMDB rating"
+  )
