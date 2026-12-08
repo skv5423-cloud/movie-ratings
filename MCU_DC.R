@@ -39,12 +39,16 @@ ggplot(dc_ratings, aes(x = IMDB_rating)) +
     title = "Distribution of DC Movie Ratings",
     x = "IMDB rating"
   )
+<<<<<<< HEAD
 
+=======
+>>>>>>> 4a38ea60303393204dee10387d24c73f1c694151
 
 # Movie Boxplots
 ggplot(movies_clean, aes(x=Comic, y=IMDB_rating, fill=Comic))+
   geom_boxplot() +
   labs(
+<<<<<<< HEAD
     title = "Distribution of Movie Ratings",
     x = "Comic",
     y = "Movie Rating"
@@ -69,4 +73,8 @@ ggplot(average_ratings, aes(x = Comic, y = avg_rating, fill = Comic)) +
     title = "Average Movie Ratings By Comic",
     x = "Comic",
     y = "Mean Rating"
+=======
+    title = "Side by Side Box Plots of Marvel and DC Movies",
+    y = "IMDB rating"
+>>>>>>> 4a38ea60303393204dee10387d24c73f1c694151
   )
