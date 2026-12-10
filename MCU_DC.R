@@ -40,6 +40,17 @@ ggplot(dc_ratings, aes(x = IMDB_rating)) +
     x = "IMDB rating"
   )
 
+# Summary Statistics Table
+movies_clean %>%
+  group_by(Comic) %>%
+  summarise(num_rows = n(),
+            mean_rating = mean(IMDB_rating),
+            median_rating = median(IMDB_rating),
+            sd_ratings = sd(IMDB_rating),
+            q1 = quantile(IMDB_rating, 0.25),
+            q3 = quantile(IMDB_rating, 0.75),
+            iqr = IQR(IMDB_rating))
+
 # Movie Boxplots
 ggplot(movies_clean, aes(x=Comic, y=IMDB_rating, fill=Comic))+
   geom_boxplot() +
