@@ -67,7 +67,5 @@ ggplot(average_ratings, aes(x = Comic, y = avg_rating, fill = Comic)) +
   labs(
     title = "Average Movie Ratings By Comic",
     x = "Comic",
-    y = "Mean Rating",
-    title = "Side by Side Box Plots of Marvel and DC Movies",
-    y = "IMDB rating"
+    y = "Mean Rating"
   )
