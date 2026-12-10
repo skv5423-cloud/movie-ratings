@@ -41,7 +41,7 @@ ggplot(dc_ratings, aes(x = IMDB_rating)) +
   )
 
 # Summary Statistics Table
-movies_clean %>%
+summary_table <- movies_clean %>%
   group_by(Comic) %>%
   summarise(num_rows = n(),
             mean_rating = mean(IMDB_rating),
